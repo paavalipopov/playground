@@ -1,3 +1,6 @@
 [submodule "latex/meanMLP_latex"]
 	path = latex_src/meanMLP_latex
 	url = git@github.com:paavalipopov/meanMLP_latex.git
+[submodule "latex_src/DECIFRA_latex"]
+	path = latex_src/DECIFRA_latex
+	url = git@github.com:paavalipopov/DECIFRA_latex.git
