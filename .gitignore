@@ -207,10 +207,12 @@ marimo/_lsp/
 __marimo__/
 
 
-boosting/data
-
 # macOS
 .DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
 
 # LaTeX build artifacts
 *.aux
@@ -232,6 +234,4 @@ boosting/data
 *.bcf
 *.run.xml
 
-/CV/archive
 /leetcode/*(incomplete)*
-/CV/build

@@ -6,12 +6,12 @@ Mount a remote cluster directory as a **read-only** local folder, safe to point 
 
 ## 1. SSH config
 
-Add to `~/.ssh/config` (replace `<username>` with your own):
+Add to `~/.ssh/config` (replace `<username>` and `<cluster-hostname>` with your own):
 
 ```ssh_config
 Host trddata
     User <username>
-    HostName arctrdcn017.rs.gsu.edu
+    HostName <cluster-hostname>
     ForwardAgent no
 ```
 
@@ -38,7 +38,7 @@ Let's try to mount my datasets folder as datasets_remote.
 ```bash
 mkdir -p ~/_remote_data/datasets_remote
 
-sshfs trddata:/data/users2/ppopov1/datasets ~/_remote_data/datasets_remote \
+sshfs trddata:/data/users2/<username>/datasets ~/_remote_data/datasets_remote \
   -o ro,reconnect
 ```
 
@@ -75,8 +75,8 @@ Or click the eject icon in the Finder sidebar.
 I've wrapped the mounting/unmounting logic into aliases.
 Examples: 
 ```bash
-rmount /data/users2/ppopov1/datasets          # -> ~/_remote_data/datasets
-rmount /data/users2/ppopov1/datasets fmri     # optional label -> ~/_remote_data/fmri
+rmount /data/users2/<username>/datasets          # -> ~/_remote_data/datasets
+rmount /data/users2/<username>/datasets fmri     # optional label -> ~/_remote_data/fmri
 runmount datasets                             # unmount one
 runmount                                      # prompt to unmount all
 rremount                                      # scan all mounts, rebuild dead ones
@@ -116,11 +116,11 @@ If it keep happening, other things to try are adding `max_conns=4` (parallel cha
 ## FUNCTIONS:
 ```zsh
 # read-only mount of a remote dir under ~/_remote_data/<basename>
-# usage: rmount /data/users2/ppopov1/datasets [label]
+# usage: rmount /data/users2/<username>/datasets [label]
 rmount() {
   local remote="${1%/}"
   local host="trddata"
-  [[ -z "$remote" ]] && { echo "usage: rmount <remote-path> [label] (e.g., rmount /data/users2/ppopov1/datasets)"; return 1; }
+  [[ -z "$remote" ]] && { echo "usage: rmount <remote-path> [label] (e.g., rmount /data/users2/<username>/datasets)"; return 1; }
 
   local name="${2:-${remote:t}}"        # optional 2nd arg = folder/label name
   local mp="$HOME/_remote_data/$name"
